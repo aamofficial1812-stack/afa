@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join the Academy | Aztecs Mumbra Football Academy</title>
+<meta name="description" content="Register for Aztecs Mumbra Football Academy — pick your batch and center, and we'll get you on the pitch.">
+<link rel="icon" type="image/png" href="logo.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --black:#070809;
+    --panel:#101216;
+    --panel-2:#16191f;
+    --line: rgba(244,196,48,0.14);
+    --gold-1:#f4c430;
+    --gold-2:#caa024;
+    --gold-3:#8a6a14;
+    --cream:#f5f1e6;
+    --cream-dim: rgba(245,241,230,0.62);
+    --red:#7a1f1f;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html, body{
+    background:var(--black);
+    color:var(--cream);
+    font-family:'Inter', sans-serif;
+    overflow-x:hidden;
+    width:100%;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  ::selection{ background:var(--gold-1); color:#0a0a0a; }
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+
+  .wrap{
+    max-width:1240px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  .eyebrow{
+    font-family:'Oswald', sans-serif;
+    font-size:13px;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--gold-1);
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:28px;
+    height:2px;
+    background:var(--gold-1);
+    display:inline-block;
+  }
+
+  .display{
+    font-family:'Anton', sans-serif;
+    text-transform:uppercase;
+    line-height:0.98;
+    letter-spacing:0.01em;
+  }
+
+  .gold-text{
+    background:linear-gradient(105deg, #fff1c4 0%, var(--gold-1) 35%, var(--gold-3) 70%, var(--gold-1) 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  /* ===================== NAV ===================== */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:1000;
+    padding:18px 0;
+    background:rgba(7,8,9,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-family:'Oswald', sans-serif;
+    font-weight:700;
+    font-size:18px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+  }
+  .brand img{
+    height:42px; width:42px;
+    object-fit:contain;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,.6));
+  }
+  .brand span.sub{
+    display:block;
+    font-family:'Inter',sans-serif;
+    font-weight:400;
+    font-size:10px;
+    letter-spacing:0.18em;
+    color:var(--cream-dim);
+    text-transform:uppercase;
+  }
+  .back-link{
+    font-family:'Oswald', sans-serif;
+    font-size:13px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--cream-dim);
+    font-weight:500;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    transition:color .25s ease;
+  }
+  .back-link:hover{ color:var(--gold-1); }
+  .back-link svg{ width:16px; height:16px; }
+
+  /* ===================== PAGE HERO ===================== */
+  .page-hero{
+    padding:170px 0 60px;
+    position:relative;
+    overflow:hidden;
+  }
+  .page-hero::before{
+    content:'';
+    position:absolute;
+    top:-30%; right:-10%;
+    width:520px; height:520px;
+    background:radial-gradient(circle, rgba(244,196,48,0.12), transparent 70%);
+    z-index:0;
+  }
+  .page-hero-inner{
+    position:relative;
+    z-index:1;
+    max-width:640px;
+  }
+  .page-hero h1{
+    font-size:clamp(38px, 6vw, 60px);
+    margin:20px 0 18px;
+    color:var(--cream);
+  }
+  .page-hero p{
+    font-size:16.5px;
+    line-height:1.7;
+    color:var(--cream-dim);
+  }
+
+  /* ===================== FORM ===================== */
+  .form-section{ padding:20px 0 140px; }
+  .form-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:48px;
+    align-items:start;
+  }
+
+  .form-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:48px;
+  }
+
+  fieldset{
+    border:none;
+    margin-bottom:36px;
+  }
+  fieldset:last-of-type{ margin-bottom:0; }
+
+  .fieldset-label{
+    font-family:'Oswald', sans-serif;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold-1);
+    font-weight:600;
+    margin-bottom:22px;
+    display:block;
+    padding-bottom:14px;
+    border-bottom:1px solid var(--line);
+  }
+
+  .field-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+  }
+
+  .field{
+    margin-bottom:22px;
+  }
+  .field:last-child{ margin-bottom:0; }
+
+  .field label{
+    display:block;
+    font-family:'Oswald', sans-serif;
+    font-size:12.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--cream);
+    margin-bottom:10px;
+  }
+  .field label .req{ color:var(--gold-1); }
+  .field label .opt{
+    color:var(--cream-dim);
+    font-weight:400;
+    text-transform:none;
+    letter-spacing:0;
+    font-size:11.5px;
+  }
+
+  .field input[type="text"],
+  .field input[type="tel"],
+  .field input[type="number"],
+  .field textarea,
+  .field select{
+    width:100%;
+    background:var(--panel-2);
+    border:1px solid rgba(245,241,230,0.14);
+    border-radius:5px;
+    padding:14px 16px;
+    color:var(--cream);
+    font-family:'Inter', sans-serif;
+    font-size:15px;
+    transition:border-color .25s ease, background .25s ease;
+  }
+  .field input::placeholder, .field textarea::placeholder{
+    color:rgba(245,241,230,0.32);
+  }
+  .field input:focus, .field textarea:focus, .field select:focus{
+    outline:none;
+    border-color:var(--gold-1);
+    background:#1a1d24;
+  }
+  .field textarea{
+    resize:vertical;
+    min-height:96px;
+    font-family:'Inter', sans-serif;
+  }
+
+  .field select{
+    appearance:none;
+    -webkit-appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23f4c430' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 16px center;
+    padding-right:42px;
+    cursor:pointer;
+  }
+  .field select option{ background:var(--panel-2); color:var(--cream); }
+  .field select:disabled{ opacity:0.4; cursor:not-allowed; }
+
+  .field-hint{
+    font-size:12.5px;
+    color:var(--cream-dim);
+    margin-top:8px;
+    line-height:1.5;
+  }
+
+  .position-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:12px;
+  }
+  .position-pill{
+    position:relative;
+  }
+  .position-pill input{
+    position:absolute;
+    opacity:0;
+    inset:0;
+    cursor:pointer;
+  }
+  .position-pill span{
+    display:block;
+    text-align:center;
+    padding:13px 10px;
+    border:1px solid rgba(245,241,230,0.14);
+    border-radius:5px;
+    background:var(--panel-2);
+    font-family:'Oswald', sans-serif;
+    font-size:13px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    color:var(--cream-dim);
+    font-weight:500;
+    transition:all .2s ease;
+  }
+  .position-pill input:checked + span{
+    border-color:var(--gold-1);
+    background:rgba(244,196,48,0.1);
+    color:var(--gold-1);
+  }
+  .position-pill input:focus-visible + span{
+    outline:2px solid var(--gold-1);
+    outline-offset:2px;
+  }
+
+  .submit-btn{
+    width:100%;
+    font-family:'Oswald', sans-serif;
+    font-weight:600;
+    font-size:15px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:#0a0a0a;
+    background:linear-gradient(135deg, #ffe27a, var(--gold-1) 50%, var(--gold-3));
+    padding:19px 38px;
+    border-radius:5px;
+    border:none;
+    cursor:pointer;
+    box-shadow:0 10px 30px rgba(244,196,48,0.3);
+    transition:transform .25s ease, box-shadow .25s ease;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin-top:8px;
+  }
+  .submit-btn:hover{ transform:translateY(-3px); box-shadow:0 16px 36px rgba(244,196,48,0.45); }
+  .submit-btn svg{ width:18px; height:18px; }
+
+  .form-note{
+    font-size:12.5px;
+    color:var(--cream-dim);
+    text-align:center;
+    margin-top:18px;
+    line-height:1.6;
+  }
+  .form-note a{ color:var(--gold-1); }
+
+  .error-text{
+    color:#ef6a6a;
+    font-size:12px;
+    margin-top:7px;
+    display:none;
+  }
+  .field.invalid input,
+  .field.invalid select{ border-color:#ef6a6a; }
+  .field.invalid .error-text{ display:block; }
+
+  /* ===================== SIDE PANEL ===================== */
+  .info-card{
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:34px;
+    margin-bottom:24px;
+  }
+  .info-card h3{
+    font-family:'Anton', sans-serif;
+    font-size:20px;
+    text-transform:uppercase;
+    color:var(--cream);
+    margin-bottom:18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .info-card h3 .dot{
+    width:8px; height:8px;
+    border-radius:50%;
+    background:var(--gold-1);
+    flex-shrink:0;
+  }
+
+  .batch-block{
+    margin-bottom:18px;
+    padding-bottom:18px;
+    border-bottom:1px solid var(--line);
+  }
+  .batch-block:last-child{ margin-bottom:0; padding-bottom:0; border-bottom:none; }
+  .batch-block .b-name{
+    font-family:'Oswald', sans-serif;
+    font-size:13.5px;
+    font-weight:600;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    color:var(--gold-1);
+    margin-bottom:8px;
+  }
+  .batch-block .b-time{
+    font-size:13.5px;
+    color:var(--cream-dim);
+    line-height:1.7;
+  }
+  .batch-block .b-time strong{ color:var(--cream); font-weight:600; }
+
+  .whatsapp-note{
+    display:flex;
+    gap:16px;
+    align-items:flex-start;
+  }
+  .whatsapp-note .ic{
+    width:44px; height:44px;
+    border-radius:50%;
+    background:rgba(37,211,102,0.12);
+    border:1px solid rgba(37,211,102,0.35);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    font-size:20px;
+  }
+  .whatsapp-note p{
+    font-size:13.5px;
+    line-height:1.65;
+    color:var(--cream-dim);
+  }
+  .whatsapp-note p strong{ color:var(--cream); }
+
+  /* ===================== FOOTER ===================== */
+  footer{
+    background:var(--black);
+    padding:36px 0;
+    border-top:1px solid var(--line);
+    text-align:center;
+  }
+  footer p{
+    font-size:12.5px;
+    color:rgba(245,241,230,0.4);
+  }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width: 900px){
+    .form-grid{ grid-template-columns:1fr; }
+    .form-card{ padding:32px 24px; }
+    .field-row{ grid-template-columns:1fr; gap:0; }
+  }
+
+  @media (max-width: 480px){
+    .wrap{ padding:0 20px; }
+    .page-hero{ padding:150px 0 40px; }
+    .form-card{ padding:26px 18px; }
+    .position-grid{ grid-template-columns:1fr 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; }
+  }
+
+  :focus-visible{
+    outline:2px solid var(--gold-1);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="wrap nav-inner">
+    <a href="index.html" class="brand">
+      <img src="logo.png" alt="Aztecs Mumbra Football Academy logo">
+      <span>
+        Aztecs FA
+        <span class="sub">Mumbra Football Academy</span>
+      </span>
+    </a>
+    <a href="index.html" class="back-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>
+      Back to Home
+    </a>
+  </div>
+</header>
+
+<!-- ============ PAGE HERO ============ -->
+<section class="page-hero">
+  <div class="wrap page-hero-inner">
+    <div class="eyebrow">Registration</div>
+    <h1 class="display">Join The <span class="gold-text">Academy</span></h1>
+    <p>Fill in your details, pick a batch and center, and hit submit — it opens WhatsApp with your details ready to send straight to our team.</p>
+  </div>
+</section>
+
+<!-- ============ FORM ============ -->
+<section class="form-section">
+  <div class="wrap form-grid">
+
+    <div class="form-card">
+      <form id="joinForm" novalidate>
+
+        <fieldset>
+          <label class="fieldset-label">Player Details</label>
+
+          <div class="field-row">
+            <div class="field" id="field-name">
+              <label for="name">Name <span class="req">*</span></label>
+              <input type="text" id="name" name="name" placeholder="Full name" required>
+              <div class="error-text">Please enter your name.</div>
+            </div>
+            <div class="field" id="field-age">
+              <label for="age">Age <span class="req">*</span></label>
+              <input type="number" id="age" name="age" placeholder="e.g. 9" min="3" max="60" required>
+              <div class="error-text">Please enter a valid age.</div>
+            </div>
+          </div>
+
+          <div class="field" id="field-injury">
+            <label for="injury">Any Previous Injury / Health Conditions <span class="opt">(optional)</span></label>
+            <textarea id="injury" name="injury" placeholder="Mention any injuries, allergies, or conditions we should know about — or write 'None'"></textarea>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <label class="fieldset-label">Playing Preference</label>
+
+          <div class="field" id="field-position">
+            <label>Preferred Position <span class="req">*</span></label>
+            <div class="position-grid">
+              <label class="position-pill">
+                <input type="radio" name="position" value="Goalkeeper" required>
+                <span>Goalkeeper</span>
+              </label>
+              <label class="position-pill">
+                <input type="radio" name="position" value="Defender">
+                <span>Defender</span>
+              </label>
+              <label class="position-pill">
+                <input type="radio" name="position" value="Midfielder">
+                <span>Midfielder</span>
+              </label>
+              <label class="position-pill">
+                <input type="radio" name="position" value="Forward">
+                <span>Forward</span>
+              </label>
+            </div>
+            <div class="error-text">Please choose a preferred position.</div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <label class="fieldset-label">Batch &amp; Center</label>
+
+          <div class="field-row">
+            <div class="field" id="field-center">
+              <label for="center">Preferred Center <span class="req">*</span></label>
+              <select id="center" name="center" required>
+                <option value="" disabled selected>Select a center</option>
+                <option value="Malik Sports Arena">Malik Sports Arena</option>
+                <option value="Friends Turf">Friends Turf</option>
+                <option value="Maka Stadium">Maka Stadium</option>
+              </select>
+              <div class="error-text">Please select a center.</div>
+            </div>
+
+            <div class="field" id="field-batch">
+              <label for="batch">Preferred Batch <span class="req">*</span></label>
+              <select id="batch" name="batch" required disabled>
+                <option value="" disabled selected>Select center first</option>
+              </select>
+              <div class="error-text">Please select a batch.</div>
+            </div>
+          </div>
+          <div class="field-hint">Batch timings update automatically once you choose a center.</div>
+        </fieldset>
+
+        <fieldset>
+          <label class="fieldset-label">Contact</label>
+
+          <div class="field" id="field-contact">
+            <label for="contact">Contact Number <span class="req">*</span></label>
+            <input type="tel" id="contact" name="contact" placeholder="10-digit mobile number" required>
+            <div class="error-text">Please enter a valid 10-digit number.</div>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="submit-btn">
+          Submit via WhatsApp
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.2-.6.9-.8 1-.2.2-.3.2-.6.1-1.8-.7-3-2-3.7-3.3-.1-.2-.1-.4.1-.6.2-.2.4-.4.5-.6.1-.2.1-.4 0-.6-.1-.2-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.8.8-.8 2 0 1.2.9 2.3 1 2.5.1.2 1.6 2.7 4 3.6 2 .8 2.4.6 2.9.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.4z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.5 5.2L2 22l4.9-1.5C8.4 21.5 10.2 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .9.9-2.9-.2-.3C4.4 14.9 4 13.5 4 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8z"/></svg>
+        </button>
+        <div class="form-note">By submitting, you agree to be contacted by Aztecs Mumbra Football Academy regarding your registration.</div>
+      </form>
+    </div>
+
+    <aside>
+      <div class="info-card">
+        <h3><span class="dot"></span>Malik Sports Arena</h3>
+        <div class="batch-block">
+          <div class="b-name">Mon · Wed · Sun</div>
+          <div class="b-time"><strong>8:00 – 9:00 PM</strong></div>
+        </div>
+        <div class="batch-block">
+          <div class="b-name">Tue · Thu · Sat</div>
+          <div class="b-time"><strong>7:00 – 8:00 PM</strong></div>
+        </div>
+        <div class="batch-block">
+          <div class="b-name">Weekend Batch — Sat</div>
+          <div class="b-time"><strong>7:00 – 8:00 PM</strong></div>
+        </div>
+        <div class="batch-block">
+          <div class="b-name">Weekend Batch — Sun</div>
+          <div class="b-time"><strong>8:00 – 9:00 PM</strong></div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3><span class="dot"></span>Friends Turf</h3>
+        <div class="batch-block">
+          <div class="b-name">Mon · Wed · Fri</div>
+          <div class="b-time"><strong>6:00 – 7:15 PM</strong></div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3><span class="dot"></span>Maka Stadium</h3>
+        <div class="batch-block">
+          <div class="b-name">Morning Batch</div>
+          <div class="b-time"><strong>7:30 – 9:00 AM</strong></div>
+        </div>
+        <div class="batch-block">
+          <div class="b-name">Seniors Batch</div>
+          <div class="b-time"><strong>3:00 – 5:00 PM</strong></div>
+        </div>
+        <div class="batch-block">
+          <div class="b-name">Evening Batch</div>
+          <div class="b-time"><strong>5:00 – 6:30 PM</strong></div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="whatsapp-note">
+          <div class="ic">📲</div>
+          <p><strong>How this works:</strong> tapping submit opens WhatsApp with your form details pre-filled in a message to our team. Just hit send and we'll confirm your trial slot.</p>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Aztecs Mumbra Football Academy. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  const WHATSAPP_NUMBER = "918655192149"; // +91 86551 92149, no symbols
+
+  const centerBatches = {
+    "Malik Sports Arena": [
+      { label: "Mon, Wed, Sun — 8:00 to 9:00 PM", value: "Mon/Wed/Sun 8:00-9:00 PM" },
+      { label: "Tue, Thu, Sat — 7:00 to 8:00 PM", value: "Tue/Thu/Sat 7:00-8:00 PM" },
+      { label: "Weekend Batch: Sat 7:00-8:00 PM", value: "Weekend Batch - Sat 7:00-8:00 PM" },
+      { label: "Weekend Batch: Sun 8:00-9:00 PM", value: "Weekend Batch - Sun 8:00-9:00 PM" }
+    ],
+    "Friends Turf": [
+      { label: "Mon, Wed, Fri — 6:00 to 7:15 PM", value: "Mon/Wed/Fri 6:00-7:15 PM" }
+    ],
+    "Maka Stadium": [
+      { label: "Morning Batch — 7:30 to 9:00 AM", value: "Morning Batch 7:30-9:00 AM" },
+      { label: "Seniors Batch — 3:00 to 5:00 PM", value: "Seniors Batch 3:00-5:00 PM" },
+      { label: "Evening Batch — 5:00 to 6:30 PM", value: "Evening Batch 5:00-6:30 PM" }
+    ]
+  };
+
+  const centerSelect = document.getElementById('center');
+  const batchSelect = document.getElementById('batch');
+
+  centerSelect.addEventListener('change', () => {
+    const chosen = centerSelect.value;
+    const batches = centerBatches[chosen] || [];
+
+    batchSelect.innerHTML = '';
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.disabled = true;
+    placeholder.selected = true;
+    placeholder.textContent = batches.length ? 'Select a batch' : 'Select center first';
+    batchSelect.appendChild(placeholder);
+
+    batches.forEach(b => {
+      const opt = document.createElement('option');
+      opt.value = b.value;
+      opt.textContent = b.label;
+      batchSelect.appendChild(opt);
+    });
+
+    batchSelect.disabled = batches.length === 0;
+    document.getElementById('field-batch').classList.remove('invalid');
+  });
+
+  const form = document.getElementById('joinForm');
+
+  function setError(fieldId, isInvalid){
+    const el = document.getElementById(fieldId);
+    el.classList.toggle('invalid', isInvalid);
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const age = document.getElementById('age').value.trim();
+    const injury = document.getElementById('injury').value.trim();
+    const positionInput = form.querySelector('input[name="position"]:checked');
+    const position = positionInput ? positionInput.value : '';
+    const center = centerSelect.value;
+    const batchInput = batchSelect.options[batchSelect.selectedIndex];
+    const batch = (batchSelect.value && batchInput) ? batchInput.textContent : '';
+    const contact = document.getElementById('contact').value.trim();
+
+    let valid = true;
+
+    setError('field-name', !name);
+    if(!name) valid = false;
+
+    const ageNum = parseInt(age, 10);
+    const ageInvalid = !age || isNaN(ageNum) || ageNum < 3 || ageNum > 60;
+    setError('field-age', ageInvalid);
+    if(ageInvalid) valid = false;
+
+    setError('field-position', !position);
+    if(!position) valid = false;
+
+    setError('field-center', !center);
+    if(!center) valid = false;
+
+    setError('field-batch', !batchSelect.value);
+    if(!batchSelect.value) valid = false;
+
+    const contactDigits = contact.replace(/\D/g, '');
+    const contactInvalid = contactDigits.length !== 10;
+    setError('field-contact', contactInvalid);
+    if(contactInvalid) valid = false;
+
+    if(!valid){
+      const firstInvalid = form.querySelector('.invalid');
+      if(firstInvalid) firstInvalid.scrollIntoView({ behavior:'smooth', block:'center' });
+      return;
+    }
+
+    const lines = [
+      "*New Academy Registration — Aztecs FA*",
+      "",
+      `*Name:* ${name}`,
+      `*Age:* ${age}`,
+      `*Previous Injury / Health Conditions:* ${injury || 'None mentioned'}`,
+      `*Preferred Position:* ${position}`,
+      `*Preferred Center:* ${center}`,
+      `*Preferred Batch:* ${batch}`,
+      `*Contact Number:* ${contactDigits}`
+    ];
+
+    const message = encodeURIComponent(lines.join('\n'));
+    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+
+    window.open(waUrl, '_blank');
+  });
+</script>
+
+</body>
+</html>
