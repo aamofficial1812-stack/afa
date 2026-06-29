@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seniors Batch | Aztecs Mumbra Football Academy</title>
+<meta name="description" content="Seniors Batch for ages 16+ — elite-level skills, professional habits, and competitive mentality bridging academy and professional football.">
+<link rel="icon" type="image/png" href="logo.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --black:#070809;
+    --panel:#101216;
+    --panel-2:#16191f;
+    --line: rgba(244,196,48,0.14);
+    --gold-1:#f4c430;
+    --gold-2:#caa024;
+    --gold-3:#8a6a14;
+    --cream:#f5f1e6;
+    --cream-dim: rgba(245,241,230,0.62);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html, body{
+    background:var(--black);
+    color:var(--cream);
+    font-family:'Inter', sans-serif;
+    overflow-x:hidden;
+    width:100%;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  ::selection{ background:var(--gold-1); color:#0a0a0a; }
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+
+  .wrap{
+    max-width:1240px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  .eyebrow{
+    font-family:'Oswald', sans-serif;
+    font-size:13px;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--gold-1);
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:28px;
+    height:2px;
+    background:var(--gold-1);
+    display:inline-block;
+    flex-shrink:0;
+  }
+
+  .display{
+    font-family:'Anton', sans-serif;
+    text-transform:uppercase;
+    line-height:0.98;
+    letter-spacing:0.01em;
+  }
+
+  .gold-text{
+    background:linear-gradient(105deg, #fff1c4 0%, var(--gold-1) 35%, var(--gold-3) 70%, var(--gold-1) 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  /* ===================== NAV ===================== */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:1000;
+    padding:18px 0;
+    background:rgba(7,8,9,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-family:'Oswald', sans-serif;
+    font-weight:700;
+    font-size:18px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    min-width:0;
+  }
+  .brand img{
+    height:42px; width:42px;
+    object-fit:contain;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,.6));
+    flex-shrink:0;
+  }
+  .brand span.sub{
+    display:block;
+    font-family:'Inter',sans-serif;
+    font-weight:400;
+    font-size:10px;
+    letter-spacing:0.18em;
+    color:var(--cream-dim);
+    text-transform:uppercase;
+  }
+  .back-link{
+    font-family:'Oswald', sans-serif;
+    font-size:13px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--cream-dim);
+    font-weight:500;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    transition:color .25s ease;
+    white-space:nowrap;
+    flex-shrink:0;
+  }
+  .back-link:hover{ color:var(--gold-1); }
+  .back-link svg{ width:16px; height:16px; flex-shrink:0; }
+  .back-link .full{ display:inline; }
+
+  /* ===================== PAGE HERO ===================== */
+  .page-hero{
+    padding:170px 0 60px;
+    position:relative;
+    overflow:hidden;
+  }
+  .page-hero::before{
+    content:'';
+    position:absolute;
+    top:-30%; right:-10%;
+    width:520px; height:520px;
+    background:radial-gradient(circle, rgba(244,196,48,0.12), transparent 70%);
+    z-index:0;
+    pointer-events:none;
+  }
+  .page-hero-inner{
+    position:relative;
+    z-index:1;
+    max-width:720px;
+  }
+  .age-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'Oswald', sans-serif;
+    font-size:13px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    font-weight:700;
+    color:#0a0a0a;
+    background:linear-gradient(135deg, #ffe27a, var(--gold-1) 50%, var(--gold-3));
+    padding:9px 18px;
+    border-radius:30px;
+    margin-bottom:22px;
+  }
+  .page-hero h1{
+    font-size:clamp(36px, 6vw, 58px);
+    margin:0 0 18px;
+    color:var(--cream);
+  }
+  .page-hero p{
+    font-size:16.5px;
+    line-height:1.7;
+    color:var(--cream-dim);
+    max-width:580px;
+  }
+  .hero-tags{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:26px;
+  }
+  .hero-tag{
+    font-family:'Oswald', sans-serif;
+    font-size:12px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--gold-1);
+    background:rgba(244,196,48,0.1);
+    border:1px solid rgba(244,196,48,0.3);
+    padding:8px 16px;
+    border-radius:30px;
+    white-space:nowrap;
+  }
+  .hero-actions{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-top:34px;
+  }
+  .btn-primary{
+    font-family:'Oswald', sans-serif;
+    font-weight:600;
+    font-size:14px;
+    letter-spacing:0.07em;
+    text-transform:uppercase;
+    color:#0a0a0a;
+    background:linear-gradient(135deg, #ffe27a, var(--gold-1) 50%, var(--gold-3));
+    padding:16px 32px;
+    border-radius:5px;
+    box-shadow:0 10px 28px rgba(244,196,48,0.3);
+    transition:transform .25s ease, box-shadow .25s ease;
+    display:inline-block;
+  }
+  .btn-primary:hover{ transform:translateY(-3px); box-shadow:0 14px 32px rgba(244,196,48,0.45); }
+  .btn-ghost{
+    font-family:'Oswald', sans-serif;
+    font-weight:600;
+    font-size:14px;
+    letter-spacing:0.07em;
+    text-transform:uppercase;
+    color:var(--cream);
+    border:1.5px solid rgba(245,241,230,0.3);
+    padding:15px 28px;
+    border-radius:5px;
+    transition:border-color .25s ease, background .25s ease;
+    display:inline-block;
+  }
+  .btn-ghost:hover{ border-color:var(--gold-1); background:rgba(244,196,48,0.08); }
+
+  /* ===================== MAIN GRID ===================== */
+  .program-detail{ padding:10px 0 110px; }
+  .detail-grid{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:44px;
+    align-items:start;
+  }
+
+  .section-label{
+    font-family:'Oswald', sans-serif;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold-1);
+    font-weight:600;
+    margin-bottom:20px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .section-label::before{
+    content:'';
+    width:22px; height:2px;
+    background:var(--gold-1);
+    display:inline-block;
+    flex-shrink:0;
+  }
+
+  .lead-text{
+    font-size:16px;
+    line-height:1.85;
+    color:var(--cream-dim);
+    margin-bottom:40px;
+  }
+  .lead-text strong{ color:var(--cream); font-weight:600; }
+
+  .feature-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:16px;
+    margin-bottom:44px;
+  }
+  .feature-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:24px 22px;
+    transition:border-color .25s ease, transform .25s ease;
+  }
+  .feature-card:hover{ border-color:rgba(244,196,48,0.4); transform:translateY(-3px); }
+  .feature-card .ic{
+    font-size:22px;
+    margin-bottom:14px;
+  }
+  .feature-card h4{
+    font-family:'Oswald', sans-serif;
+    font-size:14.5px;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--cream);
+    margin-bottom:8px;
+  }
+  .feature-card p{
+    font-size:13.5px;
+    line-height:1.6;
+    color:var(--cream-dim);
+  }
+
+  .structure-list{ list-style:none; }
+  .structure-item{
+    display:flex;
+    gap:18px;
+    padding:22px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .structure-item:first-child{ padding-top:0; }
+  .structure-item:last-child{ border-bottom:none; padding-bottom:0; }
+  .structure-num{
+    font-family:'Anton', sans-serif;
+    font-size:26px;
+    color:var(--gold-1);
+    flex-shrink:0;
+    width:42px;
+    line-height:1;
+  }
+  .structure-body h4{
+    font-family:'Oswald', sans-serif;
+    font-size:15px;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--cream);
+    margin-bottom:6px;
+  }
+  .structure-body p{
+    font-size:14px;
+    line-height:1.65;
+    color:var(--cream-dim);
+  }
+
+  /* ---- side panel ---- */
+  .side-card{
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:30px;
+    margin-bottom:24px;
+  }
+  .side-card h3{
+    font-family:'Anton', sans-serif;
+    font-size:19px;
+    text-transform:uppercase;
+    color:var(--cream);
+    margin-bottom:18px;
+  }
+  .check-list{ list-style:none; }
+  .check-list li{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    padding:11px 0;
+    border-bottom:1px solid var(--line);
+    font-size:14px;
+    color:var(--cream-dim);
+    line-height:1.55;
+  }
+  .check-list li:first-child{ padding-top:0; }
+  .check-list li:last-child{ border-bottom:none; padding-bottom:0; }
+  .check-list .tick{
+    color:var(--gold-1);
+    flex-shrink:0;
+    font-weight:700;
+    margin-top:1px;
+  }
+
+  .cta-card{
+    background:linear-gradient(135deg, #1c1608, #14110a);
+    border:1px solid rgba(244,196,48,0.25);
+    border-radius:10px;
+    padding:32px;
+    text-align:center;
+  }
+  .cta-card h3{
+    font-family:'Anton', sans-serif;
+    font-size:22px;
+    text-transform:uppercase;
+    color:var(--cream);
+    margin-bottom:10px;
+  }
+  .cta-card p{
+    font-size:13.5px;
+    color:var(--cream-dim);
+    line-height:1.6;
+    margin-bottom:22px;
+  }
+
+  .centers-mini{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .centers-mini a{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 16px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:7px;
+    font-family:'Oswald', sans-serif;
+    font-size:13px;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--cream);
+    transition:border-color .25s ease, color .25s ease;
+  }
+  .centers-mini a:hover{ border-color:var(--gold-1); color:var(--gold-1); }
+  .centers-mini a svg{ width:14px; height:14px; }
+
+  /* ===================== OTHER PROGRAMS ===================== */
+  .other-programs{ padding:0 0 110px; }
+  .other-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:20px;
+  }
+  .other-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:24px;
+    transition:border-color .25s ease, transform .25s ease;
+  }
+  .other-card:hover{ border-color:rgba(244,196,48,0.4); transform:translateY(-4px); }
+  .other-card .oc-age{
+    font-family:'Oswald', sans-serif;
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--gold-1);
+    font-weight:600;
+    margin-bottom:8px;
+  }
+  .other-card .oc-name{
+    font-family:'Anton', sans-serif;
+    font-size:17px;
+    text-transform:uppercase;
+    color:var(--cream);
+    margin-bottom:14px;
+    line-height:1.2;
+  }
+  .other-card .oc-link{
+    font-family:'Oswald', sans-serif;
+    font-size:11.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--cream-dim);
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    transition:color .25s ease;
+  }
+  .other-card:hover .oc-link{ color:var(--gold-1); }
+  .other-card .oc-link svg{ width:13px; height:13px; transition:transform .25s ease; }
+  .other-card:hover .oc-link svg{ transform:translateX(3px); }
+
+  /* ===================== FOOTER ===================== */
+  footer{
+    background:var(--black);
+    padding:36px 0;
+    border-top:1px solid var(--line);
+    text-align:center;
+  }
+  footer p{
+    font-size:12.5px;
+    color:rgba(245,241,230,0.4);
+  }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width: 980px){
+    .detail-grid{ grid-template-columns:1fr; }
+    .other-grid{ grid-template-columns:repeat(2, 1fr); }
+  }
+
+  @media (max-width: 700px){
+    .back-link .full{ display:none; }
+    .feature-grid{ grid-template-columns:1fr; }
+  }
+
+  @media (max-width: 600px){
+    .wrap{ padding:0 20px; }
+    .page-hero{ padding:140px 0 36px; }
+    .side-card{ padding:24px 20px; }
+    .other-grid{ grid-template-columns:1fr; }
+    .structure-item{ gap:14px; }
+  }
+
+  @media (max-width: 400px){
+    .brand span.sub{ font-size:9px; }
+    .brand{ font-size:15px; }
+    .brand img{ height:36px; width:36px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; }
+  }
+
+  :focus-visible{
+    outline:2px solid var(--gold-1);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="wrap nav-inner">
+    <a href="index.html" class="brand">
+      <img src="logo.png" alt="Aztecs Mumbra Football Academy logo">
+      <span>
+        Aztecs FA
+        <span class="sub">Mumbra Football Academy</span>
+      </span>
+    </a>
+    <a href="index.html#programs" class="back-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>
+      <span class="full">Back to Programs</span>
+    </a>
+  </div>
+</header>
+
+<!-- ============ PAGE HERO ============ -->
+<section class="page-hero">
+  <div class="wrap page-hero-inner">
+    <div class="age-badge">Ages 16+ Years</div>
+    <h1 class="display">Seniors <span class="gold-text">Batch</span></h1>
+    <p>Bridging the gap between academy and professional football. Elite-level skills, professional habits, and a competitive mentality define this batch for our most mature players.</p>
+    <div class="hero-tags">
+      <span class="hero-tag">Professional Habits</span>
+      <span class="hero-tag">Elite-Level Skills</span>
+      <span class="hero-tag">Competitive Mentality</span>
+    </div>
+    <div class="hero-actions">
+      <a href="form.html" class="btn-primary">Join This Program</a>
+      <a href="#details" class="btn-ghost">See What's Included</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DETAIL ============ -->
+<section class="program-detail" id="details">
+  <div class="wrap detail-grid">
+
+    <div>
+      <div class="section-label">About This Program</div>
+      <p class="lead-text">The Seniors Batch is built for players 16 and up who are serious about taking their game further. Training here mirrors what's expected at a professional level — <strong>discipline, fitness, tactical maturity, and consistency</strong> — whether the goal is competitive league football or simply staying at the top of your game.</p>
+
+      <div class="section-label">What They'll Develop</div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="ic">🎖️</div>
+          <h4>Elite-Level Skills</h4>
+          <p>Refined technical execution under match-realistic pressure and pace.</p>
+        </div>
+        <div class="feature-card">
+          <div class="ic">📋</div>
+          <h4>Professional Habits</h4>
+          <p>Discipline, punctuality, fitness maintenance, and preparation routines.</p>
+        </div>
+        <div class="feature-card">
+          <div class="ic">🥊</div>
+          <h4>Competitive Mentality</h4>
+          <p>Match-winning mindset built through high-intensity competitive scrimmages.</p>
+        </div>
+        <div class="feature-card">
+          <div class="ic">🌉</div>
+          <h4>Pathway Forward</h4>
+          <p>Bridging academy training with opportunities in league and club football.</p>
+        </div>
+      </div>
+
+      <div class="section-label">How A Session Runs</div>
+      <ul class="structure-list">
+        <li class="structure-item">
+          <div class="structure-num">01</div>
+          <div class="structure-body">
+            <h4>Self-Led Warm-Up</h4>
+            <p>Professional-style activation routines players take ownership of.</p>
+          </div>
+        </li>
+        <li class="structure-item">
+          <div class="structure-num">02</div>
+          <div class="structure-body">
+            <h4>Technical-Tactical Block</h4>
+            <p>Position-specific refinement combined with team tactical work.</p>
+          </div>
+        </li>
+        <li class="structure-item">
+          <div class="structure-num">03</div>
+          <div class="structure-body">
+            <h4>Competitive Scrimmage</h4>
+            <p>Full-intensity match play with a focus on consistency and decision-making.</p>
+          </div>
+        </li>
+        <li class="structure-item">
+          <div class="structure-num">04</div>
+          <div class="structure-body">
+            <h4>Review & Recovery</h4>
+            <p>Performance review and recovery guidance to sustain long-term progress.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="side-card">
+        <h3>Is This Right For My Child?</h3>
+        <ul class="check-list">
+          <li><span class="tick">✓</span> Ages 16 and above, any playing background considered</li>
+          <li><span class="tick">✓</span> Looking to maintain or elevate competitive playing level</li>
+          <li><span class="tick">✓</span> Comfortable with professional-style training discipline</li>
+          <li><span class="tick">✓</span> Interested in league, club, or representative opportunities</li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h3>Available At</h3>
+        <div class="centers-mini">
+          <a href="maka.html">Maka Stadium <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          <a href="friends.html">Friends Turf <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          <a href="malik.html">Malik Sports Arena <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="cta-card">
+        <h3>Train With The Seniors</h3>
+        <p>Register for a trial session and bring your game to our most competitive batch.</p>
+        <a href="form.html" class="btn-primary">Join the Academy</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ OTHER PROGRAMS ============ -->
+<section class="other-programs">
+  <div class="wrap">
+    <div class="section-label">Explore Other Programs</div>
+    <div class="other-grid">
+      <a href="elite.html" class="other-card">
+        <div class="oc-age">Ages 14 – 16</div>
+        <div class="oc-name">Elite Performance</div>
+        <div class="oc-link">Know More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+      </a>
+      <a href="youth.html" class="other-card">
+        <div class="oc-age">Ages 12 – 14</div>
+        <div class="oc-name">Youth Development</div>
+        <div class="oc-link">Know More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+      </a>
+      <a href="gk.html" class="other-card">
+        <div class="oc-age">All Ages</div>
+        <div class="oc-name">Goal Keeper Program</div>
+        <div class="oc-link">Know More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Aztecs Mumbra Football Academy. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
